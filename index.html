@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Caja Mackinder Merinense – herramienta interactiva para aprender y practicar operaciones de división y multiplicación con fichas.">
+    <title>Caja Mackinder Merinense | Aprendizaje de Matemáticas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header text-center mb-3">
+        <h1 class="title">CAJA MACKINDER <span class="highlight">MERINENSE</span></h1>
+        <p class="subtitle">Innovando el aprendizaje de las matemáticas</p>
+    </div>
+
+    <!-- Pestañas de operación -->
+    <div class="tabs-container" id="tabsContainer">
+        <button id="tabDivision" class="tab tab-division" onclick="switchTab('division')">
+            <span class="tab-icon">➗</span>
+            <span class="tab-label">DIVISIÓN</span>
+        </button>
+        <button id="tabMultiplication" class="tab tab-multiplication active" onclick="switchTab('multiplication')">
+            <span class="tab-icon">✖️</span>
+            <span class="tab-label">MULTIPLICACIÓN</span>
+        </button>
+    </div>
+
+    <div class="control-panel">
+        <button onclick="setColor('units')" id="btnUnits" class="btn btn-outline active" style="border-color:#2563eb; color:#2563eb;">UNIDADES</button>
+        <button onclick="setColor('tens')" id="btnTens" class="btn btn-outline" style="border-color:#dc2626; color:#dc2626;">DECENAS</button>
+        <div class="separator"></div>
+        <button id="btnDescomponer" onclick="descomponer()" class="btn btn-purple">🔽 DESCOMPONER</button>
+        <button id="btnComponer" onclick="componer()" class="btn btn-green">🔼 COMPONER</button>
+        <button onclick="validateDistribution()" class="btn btn-primary">VALIDAR</button>
+        <button onclick="clearBoxes()" class="btn btn-red">VACIAR CAJAS</button>
+        <button onclick="resetApp()" class="btn btn-outline">REINICIAR TODO</button>
+    </div>
+
+    <canvas id="mackinderCanvas" class="responsive-canvas" width="1000" height="620"></canvas>
+
+    <div class="info-panel">
+        <div class="info-badge">🔵 Caja Central: <span id="centralCount">0</span> fichas</div>
+        <div class="info-badge">📦 Valor por caja: <span id="valuePerBox">-</span></div>
+        <div class="info-badge">📦 Cajas usadas: <span id="boxesUsed">0</span></div>
+        <div id="residueBadge" class="info-badge">🟥 Residuos: <span id="residueCount">0</span></div>
+        <div class="info-badge">⚖️ Valor total: <span id="totalValue">0</span></div>
+    </div>
+    <div id="messageBox" class="message-box">💡 Arrastra fichas · Doble clic en caja ➜ central · Clic derecho en roja ➜ 10 unidades</div>
+
+    <!-- Modales -->
+    <div id="switchModal" class="modal-overlay">
+        <div class="modal-box modal-switch">
+            <span class="emoji-big">🔄</span>
+            <h2>Cambio de Operación</h2>
+            <p id="switchMessage">Estás cambiando de operación matemática.</p>
+            <div class="modal-switch-buttons">
+                <button class="btn-close-modal btn-switch-cancel" onclick="cancelSwitch()">Cancelar</button>
+                <button class="btn-close-modal btn-switch-confirm" onclick="confirmSwitch()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-box modal-success">
+            <span class="emoji-big">🎉</span>
+            <h2 id="successTitle">¡Felicidades!</h2>
+            <p id="successMessage">Has realizado el reparto de forma correcta.</p>
+            <button class="btn-close-modal" onclick="closeModal('successModal')">¡Genial!</button>
+        </div>
+    </div>
+    <div id="errorModal" class="modal-overlay">
+        <div class="modal-box modal-error">
+            <span class="emoji-big">⚠️</span>
+            <h2>¡Atención!</h2>
+            <p id="errorMessage">Ha ocurrido un error en el reparto.</p>
+            <button class="btn-close-modal" onclick="closeModal('errorModal')">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Botón flotante para móvil -->
+    <button id="btnScrollToggle" class="btn-scroll-toggle" onclick="toggleScrollMode()">
+        <span id="scrollIcon">🖐️</span>
+        <span id="scrollText">Fichas</span>
+    </button>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
